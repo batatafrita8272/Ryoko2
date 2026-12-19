@@ -134,6 +134,7 @@ main:has(.sheet){max-width:1500px;padding:12px clamp(10px,1.5vw,24px) 30px}
 .sheet .abg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}.sheet .ab{padding:5px 2px;gap:0;line-height:1.3}.sheet .ab .big{font-size:1.45rem}
 .sheet .sbg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.sheet .sb{padding:5px 3px;justify-content:space-between}.sheet .sb b{font-size:1.3rem}.sheet .sb small{font-size:.72rem}
 .vida>small{color:var(--mu)}
+.hpbar.xpbar{justify-content:center;padding:4px 0}.hpbar.xpbar i{background:#b8860b88}
 .hpbar{position:relative;display:flex;align-items:center;justify-content:space-between;background:var(--sf2);border:1px solid var(--bd);border-radius:8px;overflow:hidden;isolation:isolate}
 .hpbar i{position:absolute;inset:0 auto 0 0;background:#a3281a88;z-index:-1;transition:width .2s}
 .hpbar button{background:none;border:0;padding:6px 9px;font-size:1.15rem;line-height:1}.hpbar span{white-space:nowrap}
@@ -7592,7 +7593,7 @@ const DADOS = {
         "**Vela Kodama.** Como Reação quando for alvo de um ataque de uma criatura que você possa ver a até 4,5 m de você, você pode fazer este pirotécnico emitir um clarão, impondo Desvantagem à jogada de ataque que desencadeou a Reação. Uma criatura que não dependa da visão é imune a este efeito. Além disso, a criatura precisa ser bem-sucedida numa salvaguarda de Constituição ou fica Cega até o fim do próximo turno dela.",
         "**Nue Gritante.** Como ação, você pode arremessar este pirotécnico num ponto a até 18 m de você, onde ele cria fumaça e luzes na forma da cabeça de um nue gritando pelo próximo minuto. Cada criatura além de você a até 9 m do ponto que possa ouvir ou ver o efeito precisa ser bem-sucedida numa salvaguarda de Sabedoria ou fica Amedrontada por ele. A criatura pode repetir a salvaguarda no fim de cada um dos turnos dela; num sucesso, encerra o efeito em si mesma e fica imune ao efeito de qualquer Nue Gritante pelas próximas 24 horas.",
         "**Ruptura de Raijū.** Como ação, você pode arremessar este pirotécnico num ponto a até 18 m de você, onde ele explode, criando um estrondo trovejante que pode ser ouvido a 150 m. Cada criatura a até 3 m do pirotécnico precisa fazer uma salvaguarda de Destreza. Numa falha, a criatura fica Surda até o fim do próximo turno dela e sofre um número de d6 de dano Trovejante igual ao seu Bônus de Proficiência. Num sucesso, sofre metade desse dano e não fica Surda.",
-        "**Roda Wanyūdō.** Como Ação Bônus, você pode acender este pirotécnico, que o impulsiona pelo ar. Até o fim do seu turno, você ganha Deslocamento de Voo igual a 9 m mais dez vezes o seu Bônus de Proficiência. Esse movimento não provoca ataques de oportunidade."
+        "**Roda Wanyūdō.** Como Ação Bônus, você pode acender este pirotécnico, que o impulsiona pelo ar. Até o fim do seu turno, você ganha Deslocamento de Voo igual a 9 m mais três vezes o seu Bônus de Proficiência. Esse movimento não provoca ataques de oportunidade."
        ]
       }
      ]
@@ -7873,7 +7874,7 @@ const DADOS = {
       "**Ficha da Montaria Fiel (criatura Média).**",
       {
        "l":[
-        "**CA** 15; **Iniciativa** +3 (13); **PV** 5 + cinco vezes seu nível de Pistoleiro; **Percepção** +0 (10); **Deslocamento** 6 m + cinco vezes o BP.",
+        "**CA** 15; **Iniciativa** +3 (13); **PV** 5 + cinco vezes seu nível de Pistoleiro; **Percepção** +0 (10); **Deslocamento** 6 m + 1,5 vezes o BP.",
         "**FOR** 14, mod. +2 (salvaguarda +2*); **DES** mod. +3 (salvaguarda +3*); **CON** mod. +2; **INT** mod. -1; **SAB** mod. +0; **CAR** mod. +0.",
         "**Imunidades a dano:** Veneno (só Montaria Animada), Psíquico (só Montaria Bizarra). **Imunidades a condição:** Amedrontado (só Montaria Bizarra), Envenenado (só Montaria Animada).",
         "**Sentidos:** —. **Idiomas:** entende os idiomas que você conhece; telepatia 36 m (só Montaria de Outro Mundo). **ND** nenhum (XP 0; BP igual ao seu Bônus de Proficiência).",
@@ -8879,7 +8880,7 @@ const DADOS = {
      "efeito":"Sem armadura Média/Pesada: Deslocamento + 1,5 × Bônus de Proficiência m; Ataques de Oportunidade contra você têm Desvantagem.",
      "original":"Alacrity Training",
      "texto":[
-      "Enquanto não estiver usando armadura Média ou Pesada, seu Deslocamento aumenta em um número de metros igual a cinco vezes seu Bônus de Proficiência, e Ataques de Oportunidade contra você têm Desvantagem."
+      "Enquanto não estiver usando armadura Média ou Pesada, seu Deslocamento aumenta em um número de metros igual a 1,5 vezes seu Bônus de Proficiência, e Ataques de Oportunidade contra você têm Desvantagem."
      ]
     },
     {
@@ -9347,8 +9348,8 @@ const DADOS = {
       "Uma vez por turno, quando acertar uma criatura com uma jogada de ataque, você pode tentar expulsá-la ou prendê-la. Essa criatura precisa ser bem-sucedida numa salvaguarda de Carisma contra a CD de resistência das suas magias de clérigo ou sofre um dos seguintes efeitos, à sua escolha:",
       {
        "l":[
-        "A criatura é empurrada para longe de você um número de metros igual a cinco vezes o seu Bônus de Proficiência.",
-        "O Deslocamento da criatura é reduzido num número de metros igual a cinco vezes o seu Bônus de Proficiência até o fim do próximo turno dela."
+        "A criatura é empurrada para longe de você um número de metros igual a 1,5 vezes o seu Bônus de Proficiência.",
+        "O Deslocamento da criatura é reduzido num número de metros igual a 1,5 vezes o seu Bônus de Proficiência até o fim do próximo turno dela."
        ]
       },
       "Você pode usar esta característica um número de vezes igual ao seu modificador de Sabedoria (mínimo de uma vez) e recupera todos os usos gastos ao terminar um Descanso Longo."
@@ -12214,7 +12215,7 @@ const DADOS = {
         "**Desnortear.** Até o fim do próximo turno do alvo, ele tem uma penalidade nas jogadas de ataque contra você igual à metade do número de dados de Ataque Furtivo rolados.",
         "**Enfurecer.** Até o fim do próximo turno do alvo, ele sofre uma penalidade nas jogadas de ataque contra criaturas que não sejam você igual à metade do número de dados de Ataque Furtivo rolados.",
         "**Dor.** O alvo sofre dano adicional igual à metade do número de dados de Ataque Furtivo rolados. Você pode escolher este efeito várias vezes.",
-        "**Cambalear.** Até o fim do próximo turno do alvo, o Deslocamento dele diminui num número de metros igual a cinco vezes a metade do número de dados de Ataque Furtivo rolados.",
+        "**Cambalear.** Até o fim do próximo turno do alvo, o Deslocamento dele diminui num número de metros igual a 1,5 vezes a metade do número de dados de Ataque Furtivo rolados.",
         "**Desequilibrar.** A próxima jogada de ataque feita contra o alvo antes do fim do próximo turno dele tem um bônus igual à metade do número de dados de Ataque Furtivo rolados."
        ]
       }
@@ -12436,7 +12437,7 @@ const DADOS = {
      "efeito":"No lugar dos PV temporários, aplica um glifo (1 minuto ou até outro):",
      "itens":[
       {"nome":"Glifo da Decomposição","texto":"Quem acerta a múmia corpo a corpo sofre necrótico = 3 × nível da magia e não recupera PV até o fim do próximo turno."},
-      {"nome":"Glifo do Desespero","texto":"Criaturas a 3 m: Deslocamento −5 × nível da magia até o início do próximo turno."},
+      {"nome":"Glifo do Desespero","texto":"Criaturas a 3 m: Deslocamento −1,5 × nível da magia até o início do próximo turno."},
       {"nome":"Glifo do Terror","texto":"Raio 1,5 × nível m: salvaguarda de Sabedoria ou Amedrontadas 1 minuto (repete no fim do turno)."}
      ],
      "original":"Runic Wraps",
@@ -12445,7 +12446,7 @@ const DADOS = {
       {
        "l":[
         "**Glifo da Decomposição.** A criatura mumificada exala uma aura doentia e putrefata por 1 minuto ou até você fortalecê-la com outro glifo. Durante a duração, qualquer criatura que acerte a criatura mumificada com um ataque corpo a corpo sofre dano Necrótico igual a 3 vezes o nível da magia que criou o glifo. Uma criatura que sofra esse dano não pode recuperar Pontos de Vida até o fim do próximo turno dela.",
-        "**Glifo do Desespero.** A criatura mumificada emite um lamento grave e monótono de tristeza por 1 minuto ou até você fortalecê-la com outro glifo. Durante a duração, qualquer criatura que comece o turno a até 3 m da criatura mumificada, ou entre num espaço a até 3 m dela pela primeira vez num turno, tem o Deslocamento reduzido em 5 vezes o nível da magia que criou o glifo até o início do próximo turno dela.",
+        "**Glifo do Desespero.** A criatura mumificada emite um lamento grave e monótono de tristeza por 1 minuto ou até você fortalecê-la com outro glifo. Durante a duração, qualquer criatura que comece o turno a até 3 m da criatura mumificada, ou entre num espaço a até 3 m dela pela primeira vez num turno, tem o Deslocamento reduzido em 1,5 vezes o nível da magia que criou o glifo até o início do próximo turno dela.",
         "**Glifo do Terror.** Quando a criatura mumificada ganha este glifo, cada criatura a uma distância dela em metros igual a 1,5 vezes o nível da magia precisa passar numa salvaguarda de Sabedoria contra sua CD de magia ou fica Amedrontada pela criatura mumificada por 1 minuto ou até você fortalecer a criatura mumificada com um glifo diferente. A criatura pode repetir a salvaguarda no fim de cada um dos turnos dela, encerrando o efeito em si mesma se passar."
        ]
       }
@@ -12783,7 +12784,7 @@ const DADOS = {
      "uso":"Ação bônus",
      "original":"Parasitic Weapon",
      "texto":[
-      "Seu patrono consegue se manifestar e se projetar do seu corpo na forma de uma arma parasita — garras, dentes, tentáculos ou outros apêndices. Como Ação Bônus, você pode manifestar essa arma parasita; você ganha uma nova opção de ataque que pode usar ao realizar a ação Atacar no seu turno. Esse ataque especial é um ataque corpo a corpo com magia, com alcance igual a cinco vezes seu Bônus de Proficiência. Ele causa 1d12 de dano de Concussão, Perfurante ou Cortante ao acertar (à sua escolha ao manifestar a arma). Você não soma seu modificador de atributo ao dano da arma parasita.",
+      "Seu patrono consegue se manifestar e se projetar do seu corpo na forma de uma arma parasita — garras, dentes, tentáculos ou outros apêndices. Como Ação Bônus, você pode manifestar essa arma parasita; você ganha uma nova opção de ataque que pode usar ao realizar a ação Atacar no seu turno. Esse ataque especial é um ataque corpo a corpo com magia, com alcance igual a 1,5 vezes seu Bônus de Proficiência. Ele causa 1d12 de dano de Concussão, Perfurante ou Cortante ao acertar (à sua escolha ao manifestar a arma). Você não soma seu modificador de atributo ao dano da arma parasita.",
       "A arma parasita se recolhe de volta para o seu corpo se você ficar Incapacitado ou usar uma Ação Bônus para encerrá-la.",
       {
        "l":[
@@ -15007,6 +15008,11 @@ function calc(ch){const c=CL(ch.classe),r=RA(ch.raca),ir=infoRaca(r,ch.lin),a=AN
  const ca2=conjAtrib(c,ch);
  return{c,r,ir,a,at,l,pb,per,sk,ca,pv:Math.max(1,pv+(+es.pvExtra||0)),dv,perc,ataques,ini:md(at.des),conj:c&&c.conj?{at:ca2,cd:8+pb+md(at[ca2]),atq:pb+md(at[ca2]),esp:espacos(c,l)}:null}}
 const habKey=(kk,f)=>`${kk}|${f.nome}|${f.nivel||''}`;
+/* XP total mínimo de cada nível (1–20), tabela de Character Advancement do D&D 5e */
+const XPN=[0,300,900,2700,6500,14000,23000,34000,48000,64000,85000,100000,120000,140000,165000,195000,225000,265000,305000,355000];
+function barraXP(ch,inp){const l=ch.nivel,es=ch.estado||{},min=XPN[l-1],prox=XPN[l],xp=es.xp==null?min:es.xp,n=v=>v.toLocaleString('pt-BR');
+ const pct=prox?Math.max(0,Math.min(100,(xp-min)/(prox-min)*100)):100;
+ return `<small>Experiência</small><div class="hpbar xpbar"><i style="width:${pct}%"></i><span>${inp('xp',xp,'XP total','6em')} / <b>${prox?n(prox):'máx.'}</b> XP</span></div><div class="mini"><span>${!prox?'Nível máximo':xp>=prox?'XP suficiente para subir!':`Faltam ${n(prox-xp)} para o nível ${l+1}`}</span>${prox&&xp>=prox?`<button class="noprint" data-fx="subir">⬆️ Subir para o nível ${l+1}</button>`:''}</div>`}
 function featsDe(ch,k){const c=CL(ch.classe),r=RA(ch.raca),l=ch.nivel,o=[];
  if(k==='raca'&&r){if(r.yk){(r.yk.tracos||[]).forEach(f=>o.push(f));if(r.yk.linhagens&&ch.lin!=null)(r.yk.linhagens[ch.lin].tracos||[]).forEach(f=>o.push(f))}else r.tracos.forEach(t=>o.push({nome:t.nome,acoes:[],efeito:t.tx}))}
  if(k==='classe'&&c){if(c.feats)c.feats.filter(f=>f.nv<=l).forEach(f=>o.push({nome:f.nome,nivel:f.nv,acoes:[],efeito:f.tx}));
@@ -15036,6 +15042,7 @@ function ficha(id){const ch=fichas().find(x=>x.id===id);if(!ch)return `<p class=
  const vit=`<section class="pc" aria-label="Estado">
  <div class="abg">${AB.map(a=>{const sv=k.c&&k.c.salv.includes(a);return `<div class="ab${sv?' pri':''}"><span title="${ABN[a]}">${ABS[a]}</span><b class="big">${sg(md(k.at[a]))}</b>${ed?`<input type="number" min="1" max="30" data-atr="${a}" value="${k.at[a]}" aria-label="${ABN[a]}">`:`<small>${k.at[a]}</small>`}<small class="${sv?'k-s':''}" title="Salvaguarda">Salv ${sg(md(k.at[a])+(sv?k.pb:0))}</small></div>`}).join('')}</div>
  <div class="vida"><small>Pontos de vida</small><div class="hpbar"><i id="hpFill" style="width:${pct}%"></i>${passo(-5,'«','Perder 5 PV')}${passo(-1,'‹','Perder 1 PV')}<span>${inp('pvAtual',pva,'PV atuais','3.6em')} / <b>${k.pv}</b></span>${passo(1,'›','Curar 1 PV')}${passo(5,'»','Curar 5 PV')}</div>
+  ${barraXP(ch,inp)}
  <div class="mini"><label>Temp. ${inp('pvTemp',es.pvTemp||0,'PV temporários')}</label><label>DV gastos ${inp('dvGastos',es.dvGastos||0,'Dados de vida gastos')}</label><span>de ${ch.nivel}d${k.dv}</span></div></div>
  <div class="sbg">${box('CA',k.ca,esc(arm?arm.nome:'sem armadura')+(ch.escudo?' + escudo':''))}${box('Iniciativa',sg(k.ini))}${box('Deslocamento',k.ir?esc(k.ir.desl):'—')}${box('Proficiência',sg(k.pb))}${box('Perc. passiva',10+k.perc)}${k.conj?box('CD magia',k.conj.cd):box('Dado de vida','d'+k.dv)}</div>
  <details class="aj noprint"${ed?' open':''}><summary>Ajustes</summary><div class="mini"><label>PV máx. ${inp('pvExtra',es.pvExtra||0,'Ajuste no PV máximo')}</label><label>CA ${inp('caOutros',es.caOutros||0,'Outros bônus de CA')}</label></div></details>
@@ -15134,6 +15141,7 @@ function clickCriador(t){
  if((b=g('data-exp'))&&!b.disabled){mudaEstado((es,ch)=>{const k=b.dataset.exp,s=calc(ch).sk.find(x=>x.k===k),n=s.e?2:s.p?1:0;
    es.skp=Object.assign({},es.skp,{[k]:fEdit===ch.id?(n+1)%3:n===1?2:1})});reRender();return true}
  if((b=g('data-fx'))){const id=fichaAtual(),a=fichas(),ch=a.find(x=>x.id===id);if(!ch)return true;const fx=b.dataset.fx;
+  if(fx==='subir'){mudaEstado((es,c)=>{c.nivel=Math.min(20,c.nivel+1)});reRender()}
   if(fx==='editar'){fEdit=fEdit===id?null:id;reRender()}
   if(fx==='criador'){fEdit=null;R=Object.assign(novo(),JSON.parse(JSON.stringify(ch)),{etapa:1,src:'all'});salvaR();location.hash='#criar'}
   if(fx==='imprimir'){document.querySelectorAll('#main details').forEach(d=>d.open=true);setTimeout(()=>print(),50)}
@@ -15158,7 +15166,7 @@ function inputCriador(t,tipo){const d=t.dataset;
  if(t.id==='crItens'){R.itens=t.value;salvaR();return}
  if(t.id==='crPo'){R.po=t.value;salvaR();return}
  if(d.det){R[d.det]=t.value;salvaR();return}
- if(d.est){mudaEstado(es=>{es[d.est]=t.type==='number'?(t.value===''?null:+t.value):t.value});if(d.est==='pvAtual'||d.est==='pvTemp')pintaPV();if(tipo==='change'&&['pvExtra','caOutros'].includes(d.est))reRender();return}
+ if(d.est){mudaEstado(es=>{es[d.est]=t.type==='number'?(t.value===''?null:+t.value):t.value});if(d.est==='pvAtual'||d.est==='pvTemp')pintaPV();if(tipo==='change'&&['pvExtra','caOutros','xp'].includes(d.est))reRender();return}
  if(d.ch){const f=d.ch,v=f==='nivel'?Math.max(1,Math.min(20,Math.round(+t.value)||1)):t.value;if(f==='nivel'&&tipo!=='change')return;
   mudaEstado((es,ch)=>{ch[f]=v;if(f==='nivel'&&ch.sub&&byId[ch.sub].nivel>v)ch.sub=null});if(tipo==='change'&&['nome','jogador','alinhamento','nivel'].includes(f))redesenha();return}
  if(d.atr){if(tipo!=='change')return;mudaEstado(es=>{const a=Object.assign({},es.atr);if(t.value==='')delete a[d.atr];else a[d.atr]=Math.max(1,Math.min(30,+t.value||10));es.atr=a});redesenha();return}
