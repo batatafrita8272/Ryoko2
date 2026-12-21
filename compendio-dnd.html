@@ -142,7 +142,7 @@ main:has(.sheet){max-width:1500px;padding:12px clamp(10px,1.5vw,24px) 30px}
 .mini{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0;color:var(--mu);font-size:.85rem;align-items:center}
 .aj>summary{cursor:pointer;color:var(--mu);font-size:.85rem}
 .sheet .skl{grid-template-columns:minmax(0,1fr);gap:2px}.sheet .skl button{padding:2px 8px;font-size:.85rem;line-height:1.5}
-.abas{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;position:sticky;top:0;background:var(--bg);z-index:2;padding-bottom:4px}.abas button{flex:1 1 auto;padding:5px 8px}.abas button.on{background:var(--sub);color:#191200;border-color:var(--sub);font-weight:650}
+.abas{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;position:sticky;top:0;background:var(--bg);z-index:2;padding-bottom:4px}.abas button{flex:1 1 auto;padding:5px 6px;font-size:.85rem}.abas button.on{background:var(--sub);color:#191200;border-color:var(--sub);font-weight:650}
 [data-theme=light] .abas button.on{color:#fff}
 .pane{display:none}.pane.on{display:block}.pane>h2{display:none}
 .sheet .st{margin:6px 0;gap:5px}.sheet details.f{margin:4px 0}.sheet details.f>summary{padding:6px 10px}
@@ -152,12 +152,19 @@ main:has(.sheet){max-width:1500px;padding:12px clamp(10px,1.5vw,24px) 30px}
 @container (max-width:470px){.play{grid-template-columns:minmax(0,1fr)}.sheet .skl{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet .skl button small{display:none}}
 @media(max-width:899px){.abas{top:60px}}
 .rw{display:flex;gap:4px;align-items:flex-start}.rw>details{flex:1;min-width:0}.rw>.rm{margin-top:4px}
+.recs{margin:8px 0}.recs h2{font-size:1rem;margin:0 0 4px}
+.rec{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px dashed var(--bd);min-width:0}.rec>small{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx);font-size:.85rem}
+.rec .pips{display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-end}.rec .pips input{width:17px;height:17px;margin:0}
+.cnt{display:flex;align-items:center;gap:4px}.cnt button{padding:0 8px;line-height:1.5}.cnt input{width:3em}.cnt b{font-weight:600;color:var(--mu)}
+.rec .mx{display:flex;gap:4px}.rec .mx input{width:3.6em}.rec .mx select{width:auto;padding:2px}.rec>input[type=number]{width:4em}
+.dsl{width:100%;text-align:center;font:inherit;font-size:1.05rem;font-weight:700;border:0;border-bottom:1px dashed var(--bd);background:none;padding:2px}
+.nota{border:1px solid var(--bd);border-radius:8px;background:var(--sf);padding:6px;margin:6px 0}.nh{display:flex;gap:4px;margin-bottom:4px}.nh input{font-weight:650}
 .ctl{display:flex;flex-direction:column;gap:3px;margin-top:4px}.rm{padding:2px 8px;color:var(--ac)}.rm[data-edit]{color:var(--tx)}
 .edf{margin:4px 0}.edf input,.edf textarea{flex:1 1 100%}.sheet .fd p{white-space:pre-line}
 .add{border:1px dashed var(--sub);border-radius:10px;margin:8px 0;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;min-width:0}.add legend{font-weight:650;color:var(--sub);padding:0 4px}
 .add .src{flex:1 1 100%}.add input{flex:1 1 140px;width:auto}.add select{width:auto;flex:0 0 auto}.add textarea{flex:1 1 100%}
 .edb{margin-bottom:10px}.edb .fr{margin:0 0 6px}.edb .tools{margin:0}
-.sheet .ab input{width:100%;max-width:4.5em}.sheet .slots input[type=number]{width:4em;height:auto}
+.sheet .ab input{width:100%;max-width:4.5em}.sheet .recs input[type=number]{height:auto}
 @media print{.top,aside,#up,.noprint,.crumb,.tools,.vel{display:none!important}.app{display:block}main,main:has(.sheet){max-width:none;padding:0}body{background:#fff;color:#000}.pane{display:block}.pane>h2{display:block}.pab{position:static;max-height:none;overflow:visible;grid-column:1/-1}.play{grid-template-columns:1fr 1fr}
 :root{--bg:#fff;--sf:#fff;--sf2:#eee;--tx:#000;--mu:#444;--bd:#bbb}details.f{break-inside:avoid}.art{max-height:180px}input,textarea{border:1px solid #999}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -15024,7 +15031,7 @@ function lista(){const a=fichas();
  let h=`<nav class="crumb"><a href="#">Início</a></nav><header class="eh" style="--k:var(--sub)"><span class="kd">Fichas</span><h1>Minhas fichas</h1><p class="src">Ficam salvas neste navegador. Exporte o arquivo para levar a outro aparelho.</p></header><p class="tools"><a class="btn pri" href="#criar" data-novo="1">📝 Criar nova ficha</a>${R.classe||R.raca?`<a class="btn" href="#criar">↩ Continuar rascunho${R.nome?' ('+esc(R.nome)+')':''}</a>`:''}<button id="fImp">📥 Importar arquivo</button><input type="file" id="fImpF" accept="application/json,.json" hidden></p>`;
  if(!a.length)return h+'<p class="note">Nenhuma ficha ainda.</p>';
  return h+`<div class="gal">${a.map(ch=>{const c=CL(ch.classe),r=RA(ch.raca),img=IMAGENS[ch.raca]||IMAGENS[ch.sub]||(c&&IMAGENS[c.pag]);return `<a href="#ficha.${ch.id}" style="--k:var(--sub)">${img?`<img src="${img}" alt="" loading="lazy">`:'<span class="no">📜</span>'}<b>${esc(ch.nome||'Sem nome')}</b><small>${c?esc(c.nome)+' '+ch.nivel:''} · ${r?esc(r.nome):''}</small></a>`}).join('')}</div>`}
-const ABAS=[['combate','Combate'],['hab','Habilidades'],['mag','Magias'],['inv','Inventário'],['desc','Descrição']];
+const ABAS=[['combate','Combate'],['hab','Habilidades'],['mag','Magias'],['inv','Inventário'],['notas','Anotações'],['desc','Descrição']];
 let fAba='combate',fEdit=null,fItem=null;
 function ficha(id){const ch=fichas().find(x=>x.id===id);if(!ch)return `<p class="note">Ficha não encontrada.</p><p><a class="btn" href="#fichas">Minhas fichas</a></p>`;
  const k=calc(ch),es=ch.estado||{},img=IMAGENS[ch.raca]||IMAGENS[ch.sub]||(k.c&&IMAGENS[k.c.pag]),arm=F.armaduras.find(x=>x.id===ch.armadura);
@@ -15042,13 +15049,23 @@ function ficha(id){const ch=fichas().find(x=>x.id===id);if(!ch)return `<p class=
  const passo=(d,t,l)=>`<button data-hp="${d}" aria-label="${l}" title="${l}">${t}</button>`;
  const ocultas=new Set(es.habDel||[]);
  const feats=(t,kk,fs)=>{const v=fs.filter(f=>!ocultas.has(habKey(kk,f)));return v.length?`<h3 class="ln" style="--k:var(${kk})">${t}</h3><div style="--k:var(${kk})">${v.map(f=>{const key=habKey(kk,f),ov=(es.habEd||{})[key];if(fItem==='hab:'+key)return editor('hab',key,ov?ov.nome:f.nome,ov?ov.tx:plano(f),!!ov);const fv=ov?{...f,nome:ov.nome,texto:ov.tx.split(/\n+/).filter(Boolean),itens:null,efeito:''}:f;return `<div class="rw">${featHTML(fv,false,{semId:true})}${del('hab',key,f.nome,true)}</div>`}).join('')}</div>`:''};
+ /* recursos: espaços de magia (da classe, com total ajustável) e contadores livres (ki, fúria…) */
+ const us=es.slots||{},mx=es.slotsMax||{},esp=k.conj?k.conj.esp:{};
+ const base=esp.pacto?{p:esp.pacto.n}:esp,rotE=n=>n==='p'?`Pacto (${esp.pacto.nv}º)`:n+'º círculo';
+ const chaves=[...(esp.pacto?['p']:[]),...['1','2','3','4','5','6','7','8','9']].filter(n=>ed||+(mx[n]!=null?mx[n]:base[n]||0)>0);
+ const slots=chaves.map(n=>{const t=Math.max(0,Math.min(20,+(mx[n]!=null?mx[n]:base[n]||0)));return `<div class="rec"><small>${rotE(n)}</small>${ed?`<input type="number" min="0" max="20" data-smax="${n}" value="${t}" aria-label="Total de espaços ${rotE(n)}">`:`<span class="pips">${Array.from({length:t},(_,i)=>`<input type="checkbox" data-slot="${n}" data-i="${i}" aria-label="Espaço ${rotE(n)} ${i+1} gasto"${i<(us[n]||0)?' checked':''}>`).join('')}</span>`}</div>`}).join('');
+ const RECS={'Pontos de Ki':'nivel','Pontos de Feitiçaria':'nivel','Fúria':1,'Inspiração Bárdica':1,'Canalizar Divindade':1,'Forma Selvagem':2,'Recuperação Arcana':1,'Surto de Ação':1,'Retomar o Fôlego':1,'Inspiração':1,'Impor as Mãos':'nivel'};
+ const recs=(es.rec||[]).map(r=>`<div class="rec"><small title="${esc(r.nome)}">${esc(r.nome)}</small>${ed?`<span class="mx"><input type="number" min="0" data-rmax="${esc(r.id)}" value="${r.max}" aria-label="Máximo de ${esc(r.nome)}"><select data-rrec="${esc(r.id)}" aria-label="Recarga">${[['longo','desc. longo'],['curto','desc. curto'],['manual','manual']].map(([v,t])=>`<option value="${v}"${r.rec===v?' selected':''}>${t}</option>`).join('')}</select></span>${del('rec',r.id,r.nome)}`:`<span class="cnt"><button data-rec="${esc(r.id)}" data-d="-1" aria-label="Gastar 1 de ${esc(r.nome)}">−</button><input type="number" data-ratual="${esc(r.id)}" value="${r.atual}" aria-label="${esc(r.nome)} atuais"><b>/ ${r.max}</b><button data-rec="${esc(r.id)}" data-d="1" aria-label="Recuperar 1 de ${esc(r.nome)}">+</button></span>`}</div>`).join('');
+ const addRec=`<details class="aj noprint"><summary>+ Novo recurso</summary><div class="add"><input type="text" id="nRec" list="dlRec" placeholder="Nome (ex.: Pontos de Ki)" aria-label="Nome do recurso"><input type="number" id="nRecMax" min="0" placeholder="Máx." aria-label="Máximo"><select id="nRecRec" aria-label="Recarga"><option value="longo">Descanso longo</option><option value="curto">Descanso curto</option><option value="manual">Manual</option></select><button data-add="rec">+ Adicionar</button><datalist id="dlRec">${Object.keys(RECS).map(n=>`<option value="${n}">`).join('')}</datalist></div></details>`;
+ const recursos=`<div class="recs"><h2>Recursos</h2>${slots}${recs}${!slots&&!recs&&!ed?'<p class="src">Espaços de magia, ki, fúria…</p>':''}${addRec}<p class="tools noprint"><button data-fx="descansoc">☀️ Descanso curto</button><button data-fx="descanso">🌙 Descanso longo</button></p></div>`;
  /* coluna 1: estado do personagem */
  const vit=`<section class="pc" aria-label="Estado">
  <div class="abg">${AB.map(a=>{const sv=k.c&&k.c.salv.includes(a);return `<div class="ab${sv?' pri':''}"><span title="${ABN[a]}">${ABS[a]}</span><b class="big">${sg(md(k.at[a]))}</b>${ed?`<input type="number" min="1" max="30" data-atr="${a}" value="${k.at[a]}" aria-label="${ABN[a]}">`:`<small>${k.at[a]}</small>`}<small class="${sv?'k-s':''}" title="Salvaguarda">Salv ${sg(md(k.at[a])+(sv?k.pb:0))}</small></div>`}).join('')}</div>
  <div class="vida"><small>Pontos de vida</small><div class="hpbar"><i id="hpFill" style="width:${pct}%"></i>${passo(-5,'«','Perder 5 PV')}${passo(-1,'‹','Perder 1 PV')}<span>${inp('pvAtual',pva,'PV atuais','3.6em')} / <b>${k.pv}</b></span>${passo(1,'›','Curar 1 PV')}${passo(5,'»','Curar 5 PV')}</div>
   ${barraXP(ch,inp)}
  <div class="mini"><label>Temp. ${inp('pvTemp',es.pvTemp||0,'PV temporários')}</label><label>DV gastos ${inp('dvGastos',es.dvGastos||0,'Dados de vida gastos')}</label><span>de ${ch.nivel}d${k.dv}</span></div></div>
- <div class="sbg">${box('CA',k.ca,esc(arm?arm.nome:'sem armadura')+(ch.escudo?' + escudo':''))}${box('Iniciativa',sg(k.ini))}${box('Deslocamento',k.ir?esc(k.ir.desl):'—')}${box('Proficiência',sg(k.pb))}${box('Perc. passiva',10+k.perc)}${k.conj?box('CD magia',k.conj.cd):box('Dado de vida','d'+k.dv)}</div>
+ <div class="sbg">${box('CA',k.ca,esc(arm?arm.nome:'sem armadura')+(ch.escudo?' + escudo':''))}${box('Iniciativa',sg(k.ini))}<div class="sb" title="Deslocamento (clique para ajustar)"><small>Deslocamento</small><input type="text" class="dsl" data-est="desl" value="${esc(es.desl||(k.ir?k.ir.desl:'—'))}" aria-label="Deslocamento"></div>${box('Proficiência',sg(k.pb))}${box('Perc. passiva',10+k.perc)}${k.conj?box('CD magia',k.conj.cd):box('Dado de vida','d'+k.dv)}</div>
+ ${recursos}
  <details class="aj noprint"${ed?' open':''}><summary>Ajustes</summary><div class="mini"><label>PV máx. ${inp('pvExtra',es.pvExtra||0,'Ajuste no PV máximo')}</label><label>CA ${inp('caOutros',es.caOutros||0,'Outros bônus de CA')}</label></div></details>
  </section>`;
  /* coluna 2: perícias */
@@ -15058,18 +15075,12 @@ function ficha(id){const ch=fichas().find(x=>x.id===id);if(!ch)return `<p class=
  let conj='';
  if(k.conj){const e=k.conj.esp;
   conj=`<div class="st"><span><b>Atributo</b> ${ABN[k.conj.at]}</span><span><b>CD</b> ${k.conj.cd}</span><span><b>Ataque mágico</b> ${sg(k.conj.atq)}</span></div>`}
- /* espaços de magia: os da classe, com o total ajustável à mão */
- const us=es.slots||{},mx=es.slotsMax||{},esp=k.conj?k.conj.esp:{};
- const base=esp.pacto?{p:esp.pacto.n}:esp,rotE=n=>n==='p'?`Pacto (${esp.pacto.nv}º)`:n+'º círculo';
- const chaves=[...(esp.pacto?['p']:[]),...['1','2','3','4','5','6','7','8','9']].filter(n=>ed||+(mx[n]!=null?mx[n]:base[n]||0)>0);
- const slots=chaves.length?`<div class="slots">${chaves.map(n=>{const t=Math.max(0,Math.min(20,+(mx[n]!=null?mx[n]:base[n]||0)));return `<div><small>${rotE(n)}</small>${ed?`<input type="number" min="0" max="20" data-smax="${n}" value="${t}" aria-label="Total de espaços ${rotE(n)}">`:`<span>${Array.from({length:t},(_,i)=>`<input type="checkbox" data-slot="${n}" data-i="${i}" aria-label="Espaço ${rotE(n)} ${i+1} gasto"${i<(us[n]||0)?' checked':''}>`).join('')}</span>`}</div>`}).join('')}</div>`:'';
  const mg=[...new Set([...ch.magias,...(es.magAdd||[])])].map(x=>F.magias.find(s=>s.id===x)).filter(Boolean).concat(es.magC||[]).sort((a,b)=>a.nv-b.nv||a.nome.localeCompare(b.nome,'pt'));
  const magias=mg.map(s0=>{const ov=(es.magEd||{})[s0.id],s=ov?{...s0,nome:ov.nome,tx:ov.tx}:s0;if(fItem==='mag:'+s0.id)return editor('mag',s0.id,s.nome,String(s.tx||''),!!ov);return `<div class="rw"><details class="f" style="--k:var(--reg)"><summary><span>${esc(s.nome)}</span><span class="bs">${chip(+s.nv?esc(s.nv)+'º círculo':'Truque','lv')}${s.escola?chip(esc(s.escola)):''}</span></summary><div class="fd"><div class="tx">${paragrafos(s.tx||'Sem descrição.')}</div></div></details>${del('mag',s0.id,s.nome,true)}</div>`}).join('');
  const addMag=ed?`<fieldset class="add noprint"><legend>Adicionar truque ou magia</legend><p class="src">Escolha da lista ou escreva um nome novo (aí valem o círculo e a descrição abaixo).</p><input type="text" id="nMag" list="dlMag" placeholder="Nome" aria-label="Nome da magia"><select id="nMagNv" aria-label="Círculo">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n?n+'º círculo':'Truque'}</option>`).join('')}</select><textarea id="nMagTx" rows="2" placeholder="Descrição (opcional)" aria-label="Descrição"></textarea><button data-add="mag">+ Adicionar</button>${lista2('dlMag',F.magias)}</fieldset>`:'';
- const descanso='<p class="tools noprint"><button data-fx="descanso">🌙 Descanso longo (recupera PV e espaços)</button></p>';
  const atq=[...k.ataques,...(es.atkC||[])];
  const addAtk=ed?`<fieldset class="add noprint"><legend>Adicionar arma ou ataque</legend><p class="src">Escolha uma arma da lista ou escreva um ataque novo.</p><input type="text" id="nArm" list="dlArm" placeholder="Nome" aria-label="Nome do ataque"><input type="text" id="nArmB" placeholder="Bônus (ex.: +5)" aria-label="Bônus de ataque"><input type="text" id="nArmD" placeholder="Dano (ex.: 1d8+3 fogo)" aria-label="Dano"><button data-add="atk">+ Adicionar</button>${lista2('dlArm',F.armas)}</fieldset>`:'';
- corpo.combate=(atq.length?`<div class="tw"><table><thead><tr><th>Arma</th><th>Ataque</th><th>Dano</th>${ed?'<th></th>':''}</tr></thead><tbody>${atq.map(w=>`<tr><td>${esc(w.nome)}${w.prop&&w.prop!=='—'?`<small>${esc(w.prop)}</small>`:''}</td><td><b>${esc(w.bonus)}</b></td><td>${fmt(w.dano)}</td>${ed?`<td>${del('atk',w.id,w.nome)}</td>`:''}</tr>`).join('')}</tbody></table></div><p class="note">Bônus das armas da lista assumem proficiência.</p>`:'<p class="note">Nenhuma arma marcada.</p>')+addAtk+descanso;
+ corpo.combate=(atq.length?`<div class="tw"><table><thead><tr><th>Arma</th><th>Ataque</th><th>Dano</th>${ed?'<th></th>':''}</tr></thead><tbody>${atq.map(w=>`<tr><td>${esc(w.nome)}${w.prop&&w.prop!=='—'?`<small>${esc(w.prop)}</small>`:''}</td><td><b>${esc(w.bonus)}</b></td><td>${fmt(w.dano)}</td>${ed?`<td>${del('atk',w.id,w.nome)}</td>`:''}</tr>`).join('')}</tbody></table></div><p class="note">Bônus das armas da lista assumem proficiência.</p>`:'<p class="note">Nenhuma arma marcada.</p>')+addAtk;
  let hab=feats('Extras','--sub',(es.habC||[]).map(h=>({id:h.id,nome:h.nome,acoes:[],efeito:h.tx||'Sem descrição.'})));
  hab+=feats('Classe'+(k.c?' · '+esc(k.c.nome):''),'--cls',featsDe(ch,'classe'));
  if(ch.sub&&byId[ch.sub])hab+=feats('Subclasse · '+esc(byId[ch.sub].nome),'--sub',featsDe(ch,'sub'))+`<p class="tools noprint">${linkPag(ch.sub,'Opções e tabelas da subclasse')}</p>`;
@@ -15078,9 +15089,11 @@ function ficha(id){const ch=fichas().find(x=>x.id===id);if(!ch)return `<p class=
   af.push({nome:'Proficiências do antecedente',acoes:[],efeito:`Perícias: ${k.a.perTx}. Ferramentas: ${k.a.ferr}. Idiomas: ${k.a.idioma||'—'}.`});hab+=feats('Antecedente · '+esc(k.a.nome),'--reg',af)}
  const addHab=ed?`<fieldset class="add noprint"><legend>Adicionar habilidade, talento etc.</legend><input type="text" id="nHab" placeholder="Nome" aria-label="Nome da habilidade"><textarea id="nHabTx" rows="3" placeholder="Descrição" aria-label="Descrição"></textarea><button data-add="hab">+ Adicionar</button>${ocultas.size?`<button data-add="rest">↺ Restaurar ${ocultas.size} removida(s)</button>`:''}</fieldset>`:'';
  corpo.hab=addHab+`<input type="search" id="fHab" placeholder="Filtrar habilidades…" aria-label="Filtrar habilidades" class="noprint">${TOOLS}${hab}`;
- corpo.mag=conj+slots+addMag+(magias||'<p class="note">Nenhuma magia. Use o ✏️ para adicionar.</p>')+descanso;
+ corpo.mag=conj+addMag+(magias||'<p class="note">Nenhuma magia. Use o ✏️ para adicionar.</p>');
+ const notas=(es.notasL||[]).map(n=>`<div class="nota"><div class="nh"><input type="text" data-nota="${esc(n.id)}" data-f="t" value="${esc(n.t)}" placeholder="Título" aria-label="Título da anotação"><button class="rm" data-del="nota" data-v="${esc(n.id)}" title="Apagar anotação" aria-label="Apagar anotação">✕</button></div><textarea data-nota="${esc(n.id)}" data-f="tx" rows="5" aria-label="Texto da anotação">${esc(n.tx)}</textarea></div>`).join('');
+ corpo.notas=`<label class="blk">Anotações rápidas <textarea data-est="notas" rows="4" placeholder="Anote aqui…">${esc(es.notas||'')}</textarea></label><h3 class="ln">Anotações</h3>${notas||'<p class="note">Nenhuma anotação ainda.</p>'}<p class="tools noprint"><button class="pri" data-add="nota">+ Nova anotação</button></p>`;
  corpo.inv=`<div class="fr"><label class="grow">Itens <textarea data-est="itens" rows="10">${esc(es.itens!=null?es.itens:ch.itens)}</textarea></label><label>Peças de ouro ${inp('po',es.po!=null?es.po:ch.po,'Peças de ouro','100%')}</label></div>`;
- corpo.desc=ed?`<div class="fr">${txtc('idade',ch.idade,'Idade')}${txtc('altura',ch.altura,'Altura')}${txtc('aparencia',ch.aparencia,'Aparência')}</div><label class="blk">Conceito e história <textarea data-ch="conceito" rows="5">${esc(ch.conceito||'')}</textarea></label><label class="blk">Anotações <textarea data-est="notas" rows="8">${esc(es.notas||'')}</textarea></label>`:`${ch.conceito?`<p class="lore">${esc(ch.conceito)}</p>`:''}${ch.idade||ch.altura||ch.aparencia?`<div class="st">${ch.idade?`<span><b>Idade</b> ${esc(ch.idade)}</span>`:''}${ch.altura?`<span><b>Altura</b> ${esc(ch.altura)}</span>`:''}${ch.aparencia?`<span><b>Aparência</b> ${esc(ch.aparencia)}</span>`:''}</div>`:''}<label class="blk">Anotações <textarea data-est="notas" rows="12">${esc(es.notas||'')}</textarea></label>`;
+ corpo.desc=ed?`<div class="fr">${txtc('idade',ch.idade,'Idade')}${txtc('altura',ch.altura,'Altura')}${txtc('aparencia',ch.aparencia,'Aparência')}</div><label class="blk">Conceito e história <textarea data-ch="conceito" rows="5">${esc(ch.conceito||'')}</textarea></label>`:`${ch.conceito?`<p class="lore">${esc(ch.conceito)}</p>`:''}${ch.idade||ch.altura||ch.aparencia?`<div class="st">${ch.idade?`<span><b>Idade</b> ${esc(ch.idade)}</span>`:''}${ch.altura?`<span><b>Altura</b> ${esc(ch.altura)}</span>`:''}${ch.aparencia?`<span><b>Aparência</b> ${esc(ch.aparencia)}</span>`:''}</div>`:''}`;
  const abas=ABAS.filter(([a])=>a!=='mag'||k.conj||ed||mg.length||chaves.length),aba=abas.some(([a])=>a===fAba)?fAba:'combate';
  return `<article class="sheet" style="--k:var(--sub)">
  <header class="shd">${img?`<img src="${img}" alt="" data-zoom tabindex="0">`:''}<div class="shn"><h1>${esc(ch.nome||'Sem nome')}</h1><p class="src">${[k.c?esc(k.c.nome)+' '+ch.nivel:'',ch.sub&&byId[ch.sub]?esc(byId[ch.sub].nome):'',k.ir?esc(k.ir.nome):'',k.a?esc(k.a.nome):'',ch.alinhamento?esc(ch.alinhamento):'',ch.jogador?'jogador(a): '+esc(ch.jogador):''].filter(Boolean).join(' · ')}</p></div>
@@ -15109,12 +15122,17 @@ function salvaTexto(tipo,v){const nome=$('#eNome').value.trim(),tx=$('#eTx').val
  mudaEstado(es=>{if(tipo==='mag'){const c=(es.magC||[]).find(m=>m.id===v);if(c){c.nome=nome;c.tx=tx}else es.magEd=Object.assign({},es.magEd,{[v]:{nome,tx}})}
   else{const c=(es.habC||[]).find(h=>habKey('--sub',{nome:h.nome})===v);if(c){c.nome=nome;c.tx=tx}else es.habEd=Object.assign({},es.habEd,{[v]:{nome,tx}})}});
  fItem=null;reRender()}
-function removeItem(tipo,v){mudaEstado((es,ch)=>{const sem=a=>(a||[]).filter(x=>(x.id||x)!==v);
+function removeItem(tipo,v){if(tipo==='nota'){const n=((fichas().find(x=>x.id===fichaAtual())||{}).estado||{}).notasL||[],it=n.find(x=>x.id===v);if(it&&(it.t||it.tx)&&!confirm('Apagar esta anotação?'))return}
+ mudaEstado((es,ch)=>{if(tipo==='nota')es.notasL=(es.notasL||[]).filter(x=>x.id!==v);if(tipo==='rec')es.rec=(es.rec||[]).filter(x=>x.id!==v);const sem=a=>(a||[]).filter(x=>(x.id||x)!==v);
   if(tipo==='mag'){ch.magias=sem(ch.magias);es.magAdd=sem(es.magAdd);es.magC=sem(es.magC)}
   if(tipo==='atk'){ch.armas=sem(ch.armas);es.armAdd=sem(es.armAdd);es.atkC=sem(es.atkC)}
   if(tipo==='hab'){const c=(es.habC||[]).find(h=>habKey('--sub',{nome:h.nome})===v);if(c)es.habC=es.habC.filter(h=>h!==c);else es.habDel=[...new Set([...(es.habDel||[]),v])]}});reRender()}
 function adiciona(tipo){const val=id=>($('#'+id)?$('#'+id).value.trim():'');
  if(tipo==='rest'){mudaEstado(es=>{es.habDel=[]});reRender();return}
+ if(tipo==='nota'){mudaEstado(es=>{es.notasL=[{id:novoId(),t:'',tx:''},...(es.notasL||[])]});reRender('[data-nota][data-f=t]');return}
+ if(tipo==='rec'){const nome=val('nRec');if(!nome){$('#nRec').focus();return}
+  mudaEstado((es,ch)=>{const pre={'Pontos de Ki':'nivel','Pontos de Feitiçaria':'nivel','Impor as Mãos':'nivel'}[nome],m=val('nRecMax')!==''?Math.max(0,+val('nRecMax')||0):pre==='nivel'?ch.nivel:1;
+   es.rec=[...(es.rec||[]),{id:novoId(),nome,max:m,atual:m,rec:val('nRecRec')||'longo'}]});reRender();return}
  const nome=val({mag:'nMag',atk:'nArm',hab:'nHab'}[tipo]);
  if(!nome){$('#'+{mag:'nMag',atk:'nArm',hab:'nHab'}[tipo]).focus();return}
  const acha=a=>a.find(x=>norm(x.nome)===norm(nome));
@@ -15150,6 +15168,7 @@ function clickCriador(t){
   else if(a.startsWith('reset:')){const t=a.slice(6);mudaEstado(es=>{const k=t==='mag'?'magEd':'habEd',o=Object.assign({},es[k]);delete o[b.dataset.v];es[k]=o});fItem=null;reRender()}
   else salvaTexto(a,b.dataset.v);
   return true}
+ if((b=g('data-rec'))){mudaEstado(es=>{const r=(es.rec||[]).find(x=>x.id===b.dataset.rec);if(r)r.atual=Math.max(0,Math.min(r.max,(+r.atual||0)+(+b.dataset.d)))});reRender();return true}
  if((b=g('data-del'))){removeItem(b.dataset.del,b.dataset.v);return true}
  if((b=g('data-add'))){adiciona(b.dataset.add);return true}
  if((b=g('data-exp'))&&!b.disabled){mudaEstado((es,ch)=>{const k=b.dataset.exp,s=calc(ch).sk.find(x=>x.k===k),n=s.e?2:s.p?1:0;
@@ -15162,7 +15181,8 @@ function clickCriador(t){
   if(fx==='exportar')baixar(ch);
   if(fx==='duplicar'){const n=JSON.parse(JSON.stringify(ch));n.id=Date.now().toString(36);n.nome=(n.nome||'Personagem')+' (cópia)';a.push(n);gravaFichas(a);location.hash='#ficha.'+n.id}
   if(fx==='excluir'&&confirm(`Excluir a ficha "${ch.nome||'Sem nome'}"? Isso não pode ser desfeito (exporte antes, se quiser guardar).`)){gravaFichas(a.filter(x=>x.id!==id));location.hash='#fichas'}
-  if(fx==='descanso'){mudaEstado(es=>{es.slots={};es.pvAtual=null;es.pvTemp=0;es.dvGastos=Math.max(0,(+es.dvGastos||0)-Math.max(1,Math.floor(ch.nivel/2)))});reRender()}
+  if(fx==='descansoc'){mudaEstado(es=>{es.rec=(es.rec||[]).map(r=>r.rec==='curto'?{...r,atual:r.max}:r)});reRender()}
+  if(fx==='descanso'){mudaEstado(es=>{es.rec=(es.rec||[]).map(r=>r.rec==='manual'?r:{...r,atual:r.max});es.slots={};es.pvAtual=null;es.pvTemp=0;es.dvGastos=Math.max(0,(+es.dvGastos||0)-Math.max(1,Math.floor(ch.nivel/2)))});reRender()}
   return true}
  return false}
 function inputCriador(t,tipo){const d=t.dataset;
@@ -15180,11 +15200,16 @@ function inputCriador(t,tipo){const d=t.dataset;
  if(t.id==='crItens'){R.itens=t.value;salvaR();return}
  if(t.id==='crPo'){R.po=t.value;salvaR();return}
  if(d.det){R[d.det]=t.value;salvaR();return}
+ if(d.est==='desl'&&tipo==='change'&&!t.value.trim()){mudaEstado(es=>{delete es.desl});reRender();return}
  if(d.est){mudaEstado(es=>{es[d.est]=t.type==='number'?(t.value===''?null:+t.value):t.value});if(d.est==='pvAtual'||d.est==='pvTemp')pintaPV();if(tipo==='change'&&['pvExtra','caOutros','xp'].includes(d.est))reRender();return}
  if(d.ch){const f=d.ch,v=f==='nivel'?Math.max(1,Math.min(20,Math.round(+t.value)||1)):t.value;if(f==='nivel'&&tipo!=='change')return;
   mudaEstado((es,ch)=>{ch[f]=v;if(f==='nivel'&&ch.sub&&byId[ch.sub].nivel>v)ch.sub=null});if(tipo==='change'&&['nome','jogador','alinhamento','nivel'].includes(f))redesenha();return}
  if(d.atr){if(tipo!=='change')return;mudaEstado(es=>{const a=Object.assign({},es.atr);if(t.value==='')delete a[d.atr];else a[d.atr]=Math.max(1,Math.min(30,+t.value||10));es.atr=a});redesenha();return}
  if(d.smax){if(tipo!=='change')return;mudaEstado(es=>{const a=Object.assign({},es.slotsMax);if(t.value==='')delete a[d.smax];else a[d.smax]=Math.max(0,Math.min(20,+t.value||0));es.slotsMax=a});redesenha();return}
+ if(d.nota){mudaEstado(es=>{const n=(es.notasL||[]).find(x=>x.id===d.nota);if(n)n[d.f]=t.value});return}
+ if(d.ratual){mudaEstado(es=>{const r=(es.rec||[]).find(x=>x.id===d.ratual);if(r)r.atual=Math.max(0,Math.min(r.max,Math.round(+t.value)||0))});if(tipo==='change')redesenha();return}
+ if(d.rmax){if(tipo!=='change')return;mudaEstado(es=>{const r=(es.rec||[]).find(x=>x.id===d.rmax);if(r){r.max=Math.max(0,Math.round(+t.value)||0);r.atual=Math.min(r.atual,r.max)}});redesenha();return}
+ if(d.rrec){mudaEstado(es=>{const r=(es.rec||[]).find(x=>x.id===d.rrec);if(r)r.rec=t.value});return}
  if(d.slot){mudaEstado(es=>{es.slots=es.slots||{};const all=[...document.querySelectorAll(`[data-slot="${d.slot}"]`)];es.slots[d.slot]=all.filter(x=>x.checked).length});return}
  if(t.id==='fImpF'&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const ch=JSON.parse(fr.result);if(!ch.classe||!ch.raca)throw 0;const a=fichas();ch.id=ch.id&&!a.some(x=>x.id===ch.id)?ch.id:Date.now().toString(36);a.push(ch);gravaFichas(a);location.hash='#ficha.'+ch.id}catch(e){alert('Arquivo inválido: não parece uma ficha exportada deste site.')}};fr.readAsText(t.files[0])}
 }
@@ -15207,7 +15232,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!/INPUT|SELECT/.test(d
  if(ev.key==='Escape')fecha();if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('[data-zoom]'))ev.target.click()});
 document.addEventListener('input',ev=>{const t=ev.target;if(ehCr()&&t.matches('input[type=text],input[type=number],input[type=search],textarea')&&!filtraLista(t))inputCriador(t,'input')});
 document.addEventListener('change',ev=>{const d=ev.target.dataset||{};
- if(ehCr()&&ev.target.matches('select,input[type=checkbox],input[type=file],input[type=number],[data-ch]')){inputCriador(ev.target,'change');return}
+ if(ehCr()&&ev.target.matches('select,input[type=checkbox],input[type=file],input[type=number],[data-ch],[data-est=desl]')){inputCriador(ev.target,'change');return}
  if(d.cmp){const c=d.cmp,first=byId[S.cmp[0]];S.cmp=S.cmp.filter(i=>i!==c);if(ev.target.checked){if(first&&first.k!==byId[c].k)S.cmp=[];S.cmp.push(c);if(S.cmp.length>2)S.cmp.shift()}list();if(pg==='comparar')render()}
  if(d.cs!==undefined){const v=[...document.querySelectorAll('[data-cs]')].map(x=>x.value);S.cmp=v.filter((x,i)=>x&&v.indexOf(x)===i);render();const f=document.querySelector(`[data-cs="${d.cs}"]`);f&&f.focus()}
 });
